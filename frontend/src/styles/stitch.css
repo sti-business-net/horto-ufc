@@ -1,0 +1,179 @@
+/* ================================
+   RESET BÁSICO
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================================
+   VARIÁVEIS (Design System)
+================================ */
+:root {
+  --color-primary: #1b5e20;
+  --color-secondary: #4caf50;
+  --color-accent: #81c784;
+
+  --color-bg: #f4f7f5;
+  --color-card: #ffffff;
+  --color-text: #263238;
+  --color-muted: #607d8b;
+
+  --radius: 10px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  --font-main: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ================================
+   BODY
+================================ */
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* ================================
+   CONTAINERS
+================================ */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px;
+}
+
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+/* ================================
+   LOGIN (Stitch)
+================================ */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-box {
+  width: 100%;
+  max-width: 380px;
+  background: var(--color-card);
+  padding: 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.login-box h1 {
+  text-align: center;
+  margin-bottom: 24px;
+  color: var(--color-primary);
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.login-box button:hover {
+  background: var(--color-secondary);
+}
+
+/* ================================
+   DASHBOARD
+================================ */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* ================================
+   PLANTAS
+================================ */
+.plantas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.planta-card {
+  background: var(--color-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  transition: transform 0.2s ease;
+}
+
+.planta-card:hover {
+  transform: translateY(-4px);
+}
+
+.planta-card h3 {
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.planta-card p {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* ================================
+   HEADER / MENU
+================================ */
+.header {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 16px;
+}
+
+.header h2 {
+  font-weight: 500;
+}
+
+.sidebar {
+  background: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  padding: 20px;
+}
+
+.sidebar a {
+  display: block;
+  margin-bottom: 12px;
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.sidebar a:hover {
+  color: var(--color-primary);
+}
+
+/* ================================
+   UTILITÁRIOS
+================================ */
+.text-center {
+  text-align: center;
+}
+
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
