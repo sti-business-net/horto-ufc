@@ -3,23 +3,37 @@
 # ==============================
 # CONFIGURAÇÃO
 # ==============================
-REPO_URL="https://github.com/STI-FTZ/horto-ufc.git"
+REPO_URL="https://github.com/STI-FTZ/horto_ufc.git"
 BRANCH="main"
 
 # ==============================
-# VERIFICAÇÕES
+# INICIALIZA GIT (SE PRECISAR)
 # ==============================
 if [ ! -d ".git" ]; then
-  echo "📁 Inicializando repositório Git..."
+  echo "📁 Inicializando repositório Git local..."
   git init
 fi
 
 # ==============================
-# ADICIONA REMOTE
+# CONFIGURA REMOTE
 # ==============================
-if ! git remote | grep -q origin; then
+if git remote | grep -q origin; then
+  echo "🔗 Remote origin já existe"
+else
   echo "🔗 Adicionando remote origin..."
   git remote add origin $REPO_URL
+fi
+
+# ==============================
+# SINCRONIZA COM REPO REMOTO
+# ==============================
+echo "🔄 Sincronizando com repositório remoto..."
+git fetch origin
+
+if git branch --list | grep -q "$BRANCH"; then
+  git checkout $BRANCH
+else
+  git checkout -b $BRANCH
 fi
 
 # ==============================
@@ -31,17 +45,18 @@ git status
 # ==============================
 # ADD + COMMIT
 # ==============================
-echo "➕ Adicionando arquivos..."
 git add .
 
-echo "📝 Commitando..."
-git commit -m "feat: sistema horto medicinal com backend, frontend e docker"
+if git diff --cached --quiet; then
+  echo "ℹ️ Nenhuma alteração para commit"
+else
+  git commit -m "feat: sistema horto medicinal (backend, frontend, docker)"
+fi
 
 # ==============================
 # PUSH
 # ==============================
 echo "🚀 Enviando para o GitHub..."
-git branch -M $BRANCH
 git push -u origin $BRANCH
 
-echo "✅ Projeto enviado para o GitHub com sucesso!"
+echo "✅ Projeto enviado/atualizado no GitHub com sucesso!"
