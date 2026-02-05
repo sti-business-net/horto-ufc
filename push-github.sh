@@ -3,7 +3,7 @@
 # ==============================
 # CONFIGURAÇÃO
 # ==============================
-REPO_URL="https://github.com/STI-FTZ/horto_sti_app_2026.git"
+REPO_URL="https://github.com/STI-FTZ/horto.git"
 BRANCH="main"
 
 # ==============================
